@@ -20,6 +20,7 @@ public class UserPageController {
     public String userPage(Authentication authentication, Model model) {
         User user = userService.findByUsername(authentication.getName());
         model.addAttribute("user", user);
-        return "user"; // Разрешается в /WEB-INF/views/user.jsp
+        return "user";
     }
 }
+

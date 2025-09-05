@@ -1,14 +1,10 @@
 package com.example.repository;
 
 import com.example.model.User;
-import java.util.List;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface UserRepository {
-    void save(User user);
-    void update(User user);
-    void delete(Long id);
-    User findById(Long id);
-    List<User> findAll();
-    User findByUsername(String username);
+import java.util.Optional;
+
+public interface UserRepository extends JpaRepository<User, Long> {
+    Optional<User> findByUsername(String username);
 }
-

@@ -9,5 +9,8 @@
     <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
     <button type="submit">Войти</button>
 </form>
+
+<div th:if="${param.error}">Неудачная попытка входа</div>
+<div th:if="${param.logout}">Вы вышли</div>
 </body>
 </html>
